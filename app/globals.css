@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@fontsource-variable/alexandria/wght.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-400.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+
+/* Dubai Misr recolour of "لاندين مونتن فيو"
+   roles: ink / deep (hero + dark sections + headings), accent (eyebrows),
+   gold (highlight on dark), tint (chips), cta + cta-2, cream background */
+@theme {
+  --color-ink: #141719;
+  --color-deep: #1d2225;
+  --color-accent: #7a5a34;
+  --color-gold: #d6b37c;
+  --color-tint: #ece3d3;
+  --color-cta: #8a6638;
+  --color-cta-2: #6c4f2a;
+  --color-cream: #f4efe6;
+  --color-sand: #e6dccb;
+  --color-wa: #1fb355;
+
+  --font-head: "Alexandria Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-latin: "Cormorant Garamond", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  letter-spacing: -0.01em;
+}
+
+.latin {
+  font-family: var(--font-latin);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* signature clipped corner */
+.cut {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+}
+.cut-lg {
+  clip-path: polygon(0 0, calc(100% - 56px) 0, 100% 56px, 100% 100%, 0 100%);
+}
+[dir="rtl"] .cut {
+  clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
+}
+[dir="rtl"] .cut-lg {
+  clip-path: polygon(56px 0, 100% 0, 100% 100%, 0 100%, 0 56px);
+}
+
+/* reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(31 179 85 / 0.55); }
+  70% { box-shadow: 0 0 0 16px rgb(31 179 85 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(31 179 85 / 0); }
+}
+.wa-pulse {
+  animation: pulse-ring 2.2s infinite;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
