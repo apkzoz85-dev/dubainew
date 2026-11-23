@@ -164,6 +164,7 @@ export default function ProjectPage({ p }: { p: Project }) {
                       <Art variant={p.art} className="aspect-[4/3] w-full" />
                     )}
                     <span className="latin absolute right-3 top-3 rounded-md bg-ink/80 px-2.5 py-1 text-[10px] text-gold backdrop-blur">{u.latin}</span>
+                    {u.imageNote && <span className="absolute bottom-2 left-2 rounded bg-ink/70 px-2 py-0.5 text-[10px] text-white/85">{u.imageNote}</span>}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="text-lg font-bold text-ink">{u.name}</h3>
@@ -310,6 +311,7 @@ export default function ProjectPage({ p }: { p: Project }) {
                     <Art variant={p.art} className="h-full w-full" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
+                  {t.imageNote && <span className="absolute left-3 top-3 rounded bg-ink/70 px-2 py-0.5 text-[10px] text-white/85">{t.imageNote}</span>}
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                     <p className="latin text-[10px] text-gold">{t.latin}</p>
                     <h3 className="mt-1 text-lg font-bold">{t.title}</h3>
@@ -329,6 +331,7 @@ export default function ProjectPage({ p }: { p: Project }) {
               </div>
             ))}
           </Reveal>
+          {p.lifestyle.note && <p className="mt-6 text-xs leading-6 text-ink/50">* {p.lifestyle.note}</p>}
         </div>
       </section>
 
@@ -430,7 +433,8 @@ export default function ProjectPage({ p }: { p: Project }) {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal>
               <Eyebrow>معرض الصور</Eyebrow>
-              <h2 className="mt-4 text-3xl font-bold text-ink lg:text-4xl">من داخل {p.nameAr}</h2>
+              <h2 className="mt-4 text-3xl font-bold text-ink lg:text-4xl">{p.galleryTitle || `من داخل ${p.nameAr}`}</h2>
+              {p.galleryNote && <p className="mt-3 max-w-3xl text-sm text-ink/60">{p.galleryNote}</p>}
             </Reveal>
             <div className="mt-10 grid auto-rows-[200px] grid-cols-2 gap-3 lg:auto-rows-[240px] lg:grid-cols-4">
               {p.gallery.map((g, i) => (
