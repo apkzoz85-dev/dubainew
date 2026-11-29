@@ -498,6 +498,10 @@ export default function ProjectPage({ p }: { p: Project }) {
                 DUBAI MISR
               </span>
               <span className="latin mt-3 text-xs text-gold">Urban Community Developments</span>
+              <span className="mt-8 flex items-center gap-3 border-t border-white/15 pt-5 text-[11px] text-white/70">
+                <span className="latin text-[10px] text-gold">Strategic Partner</span>
+                <span className="font-semibold tracking-wide text-white">China State Construction · CSCEC</span>
+              </span>
             </div>
           </Reveal>
           <Reveal delay={100}>
