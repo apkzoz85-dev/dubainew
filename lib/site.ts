@@ -4,7 +4,7 @@
 
 export const site = {
   // Domain (update before going live — used in canonical, sitemap, OG)
-  url: "https://dubaimisr-capital.com",
+  url: "https://www.dubai-develop.org/",
 
   brand: "Dubai Misr · العاصمة الإدارية",
   brandShort: "Dubai Misr",
