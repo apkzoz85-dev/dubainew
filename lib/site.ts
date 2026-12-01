@@ -18,7 +18,7 @@ export const site = {
   whatsappDisplay: "01102486256",
 
   // Web3Forms access key — leave empty to fall back to WhatsApp
-  web3formsKey: "",
+  web3formsKey: "84529044-60e3-4946-834f-0512baaf60c6",
   leadEmailSubject: "Lead جديد — Dubai Misr New Capital",
 
   // Google Ads — fill in to activate tracking
